@@ -137,12 +137,12 @@ private:
 				break;
 			}
 		}
-		_SaveClientsInFile("Clients.txt", Clients);
+		_SaveClientsInFile("../Data/Clients.txt", Clients);
 	}
 
 	void _Add()
 	{
-		_AddDataLineToFile("Clients.txt", _ConvertClientObjectToLine(*this));
+		_AddDataLineToFile("../Data/Clients.txt", _ConvertClientObjectToLine(*this));
 	}
 
 	bool _MarkClientForDelete(vector<clsBankClient> &vecClients)
@@ -172,7 +172,7 @@ private:
 
 		fstream TransfersFile;
 
-		TransfersFile.open("TransferLogRegister.txt", ios::out | ios::app);
+		TransfersFile.open("../Data/TransferLogRegister.txt", ios::out | ios::app);
 		if (TransfersFile.is_open())
 		{
 			TransfersFile << Line << endl;
@@ -248,7 +248,7 @@ public:
 	{
 		fstream ClientsFile;
 
-		ClientsFile.open("Clients.txt", ios::in);
+		ClientsFile.open("../Data/Clients.txt", ios::in);
 
 		if (ClientsFile.is_open())
 		{
@@ -274,7 +274,7 @@ public:
 	{
 		fstream ClientsFile;
 
-		ClientsFile.open("Clients.txt", ios::in);
+		ClientsFile.open("../Data/Clients.txt", ios::in);
 
 		if (ClientsFile.is_open())
 		{
@@ -338,11 +338,11 @@ public:
 
 	bool Delete()
 	{
-		vector<clsBankClient> Clients = _LoadClientsDataFromFile("Clients.txt");
+		vector<clsBankClient> Clients = _LoadClientsDataFromFile("../Data/Clients.txt");
 		bool IsMarked = _MarkClientForDelete(Clients);
 		if (IsMarked)
 		{
-			_SaveClientsInFile("Clients.txt", Clients);
+			_SaveClientsInFile("../Data/Clients.txt", Clients);
 			*this = _GetEmptyClientObject();
 		}
 
@@ -351,7 +351,7 @@ public:
 
 	static vector<clsBankClient> GetClientsList()
 	{
-		return _LoadClientsDataFromFile("Clients.txt");
+		return _LoadClientsDataFromFile("../Data/Clients.txt");
 	}
 
 	static double CalculateTotalBalance(vector<clsBankClient> &Clients)
@@ -393,6 +393,6 @@ public:
 
 	static vector<string> GetTransfersLog()
 	{
-		return _LoadTransfersLogDataFromFile("TransferLogRegister.txt");
+		return _LoadTransfersLogDataFromFile("../Data/TransferLogRegister.txt");
 	}
 };

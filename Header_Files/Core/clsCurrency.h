@@ -56,7 +56,7 @@ class clsCurrency
 	static void _SaveCurrencyDataToFile(vector<clsCurrency> CurrenciesData)
 	{
 		fstream CurrenciesFile;
-		CurrenciesFile.open("Currencies.txt", ios::out);
+		CurrenciesFile.open("../Data/Currencies.txt", ios::out);
 
 		if (CurrenciesFile.is_open())
 		{
@@ -73,7 +73,7 @@ class clsCurrency
 
 	void _Update()
 	{
-		vector<clsCurrency> CurrenciesData = _LoadCurrencysDataFromFile("Currencies.txt");
+		vector<clsCurrency> CurrenciesData = _LoadCurrencysDataFromFile("../Data/Currencies.txt");
 		for (clsCurrency &Currency : CurrenciesData)
 		{
 			if (Currency.CurrencyCode() == _CurrencyCode)
@@ -136,7 +136,7 @@ public:
 		CurrencyCode = clsString::UpperLettersOfstring(CurrencyCode);
 
 		fstream CurrenciesFile;
-		CurrenciesFile.open("Currencies.txt", ios::in);
+		CurrenciesFile.open("../Data/Currencies.txt", ios::in);
 
 		if (CurrenciesFile.is_open())
 		{
@@ -160,7 +160,7 @@ public:
 		Country = clsString::UpperLettersOfstring(Country);
 
 		fstream CurrenciesFile;
-		CurrenciesFile.open("Currencies.txt", ios::in);
+		CurrenciesFile.open("../Data/Currencies.txt", ios::in);
 
 		if (CurrenciesFile.is_open())
 		{
@@ -187,7 +187,7 @@ public:
 
 	static vector<clsCurrency> GetCurrenciesList()
 	{
-		return _LoadCurrencysDataFromFile("Currencies.txt");
+		return _LoadCurrencysDataFromFile("../Data/Currencies.txt");
 	}
 
 	float ConvertToDollar( float Amount,float CurrencyRate=0)

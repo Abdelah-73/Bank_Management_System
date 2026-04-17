@@ -138,7 +138,7 @@ private:
 
 	void _Update()
 	{
-		vector<clsUser> Users = _LoadUsersDataFromFile("Users.txt");
+		vector<clsUser> Users = _LoadUsersDataFromFile("../Data/Users.txt");
 
 		for (clsUser &User : Users)
 		{
@@ -148,12 +148,12 @@ private:
 				break;
 			}
 		}
-		_SaveUsersInFile("Users.txt", Users);
+		_SaveUsersInFile("../Data/Users.txt", Users);
 	}
 
 	void _Add()
 	{
-		_AddDataLineToFile("Users.txt", _ConvertUserObjectToLine(*this));
+		_AddDataLineToFile("../Data/Users.txt", _ConvertUserObjectToLine(*this));
 	}
 
 	bool _MarkUserForDelete(vector<clsUser> &vecUsers)
@@ -253,7 +253,7 @@ public:
 	{
 		fstream UsersFile;
 
-		UsersFile.open("Users.txt", ios::in);
+		UsersFile.open("../Data/Users.txt", ios::in);
 
 		if (UsersFile.is_open())
 		{
@@ -279,7 +279,7 @@ public:
 	{
 		fstream UsersFile;
 
-		UsersFile.open("Users.txt", ios::in);
+		UsersFile.open("../Data/Users.txt", ios::in);
 
 		if (UsersFile.is_open())
 		{
@@ -343,11 +343,11 @@ public:
 
 	bool Delete()
 	{
-		vector<clsUser> Users = _LoadUsersDataFromFile("Users.txt");
+		vector<clsUser> Users = _LoadUsersDataFromFile("../Data/Users.txt");
 		bool IsMarked = _MarkUserForDelete(Users);
 		if (IsMarked)
 		{
-			_SaveUsersInFile("Users.txt", Users);
+			_SaveUsersInFile("../Data/Users.txt", Users);
 			*this = _GetEmptyUserObject();
 		}
 
@@ -356,7 +356,7 @@ public:
 
 	static vector<clsUser> GetUsersList()
 	{
-		return _LoadUsersDataFromFile("Users.txt");
+		return _LoadUsersDataFromFile("../Data/Users.txt");
 	}
 
 	bool CheckAccessPermission(enPermissions Permission)
@@ -376,7 +376,7 @@ public:
 
 		fstream LoginsFile;
 
-		LoginsFile.open("LoginsRegister.txt", ios::out | ios::app);
+		LoginsFile.open("../Data/LoginsRegister.txt", ios::out | ios::app);
 		if (LoginsFile.is_open())
 		{
 			LoginsFile << Line <<endl;
@@ -386,7 +386,7 @@ public:
 
     static vector<string> GetLoginRegister()
 	{
-		return _LoadLoginsDataFromFile("LoginsRegister.txt");
+		return _LoadLoginsDataFromFile("../Data/LoginsRegister.txt");
 
 	}
 
